@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+.bar {
+  transition: height 0.2s ease-in-out, background-color 0.2s ease-in-out;
+}
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
