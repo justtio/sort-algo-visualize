@@ -69,7 +69,9 @@ const SORT_ALGORITHMS_INFO = {
 // --- Main App Component ---
 const App = () => {
   const [array, setArray] = useState([]);
-  const [arraySize, setArraySize] = useState(20);
+  const [arraySize, setArraySize] = useState(5);
+  // 用于显示在输入框中的值
+  const [displaySize, setDisplaySize] = useState(5);
   const [history, setHistory] = useState([]);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [algorithm, setAlgorithm] = useState("bubbleSort");
@@ -201,6 +203,35 @@ const App = () => {
     },
   ];
 
+  const handleInputChange = (e) => {
+    const inputValue = e.target.value;
+    // 实时更新显示值
+    setDisplaySize(inputValue);
+
+    // 验证用户输入
+    const size = parseInt(inputValue, 10);
+
+    // 如果输入是有效的数字，并且在合法范围内，就更新实际值
+    if (!isNaN(size) && size >= 5 && size <= 50) {
+      setArraySize(size);
+    }
+  };
+
+  const handleInputBlur = () => {
+    const size = parseInt(displaySize, 10);
+
+    // 如果失焦时，displaySize 不是一个合法的数字，则重置为5
+    if (isNaN(size) || size < 5 || size > 50) {
+      if(size < 5) {
+        setArraySize(5);
+        setDisplaySize(5);
+      }else if(size > 50) {
+        setArraySize(50);
+        setDisplaySize(50)
+      }
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 to-gray-800 text-white font-inter p-4 sm:p-8 flex flex-col items-center">
       <h1 className="text-4xl sm:text-5xl font-bold mb-8 text-center text-blue-400">
@@ -254,14 +285,10 @@ const App = () => {
             type="number"
             id="array-size"
             className="w-24 bg-gray-600 border border-gray-500 text-white py-2 px-3 rounded-lg shadow focus:outline-none focus:ring-2 focus:ring-blue-500"
-            value={arraySize}
-            onChange={(e) => {
-              const size = Math.max(
-                5,
-                Math.min(50, parseInt(e.target.value) || 5)
-              );
-              setArraySize(size);
-            }}
+            // 绑定显示值
+            value={displaySize}
+            onChange={handleInputChange}
+            onBlur={handleInputBlur}
             min="5"
             max="50"
           />
